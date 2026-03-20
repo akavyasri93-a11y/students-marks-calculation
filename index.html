@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Result Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            width: 340px;
+            text-align: center;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #ff9800;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Student Result</h2>
+
+    <input type="number" id="s1" placeholder="Subject 1" min="0" max="100">
+    <input type="number" id="s2" placeholder="Subject 2" min="0" max="100">
+    <input type="number" id="s3" placeholder="Subject 3" min="0" max="100">
+    <input type="number" id="s4" placeholder="Subject 4" min="0" max="100">
+    <input type="number" id="s5" placeholder="Subject 5" min="0" max="100">
+
+    <button onclick="calculate()">Calculate Result</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let inputs = [
+        document.getElementById("s1").value,
+        document.getElementById("s2").value,
+        document.getElementById("s3").value,
+        document.getElementById("s4").value,
+        document.getElementById("s5").value
+    ];
+
+    let marks = [];
+
+    for (let i = 0; i < inputs.length; i++) {
+        if (inputs[i] === "") {
+            document.getElementById("result").innerHTML = "❌ Enter all marks";
+            return;
+        }
+
+        let m = Number(inputs[i]);
+
+        if (m < 0 || m > 100) {
+            document.getElementById("result").innerHTML = "❌ Marks must be between 0 and 100";
+            return;
+        }
+
+        marks.push(m);
+    }
+
+    let total = 0;
+    for (let i = 0; i < marks.length; i++) {
+        total += marks[i];
+    }
+
+    let percent = total / marks.length;
+
+    let grade;
+    if (percent >= 90) grade = "A+";
+    else if (percent >= 75) grade = "A";
+    else if (percent >= 60) grade = "B";
+    else if (percent >= 50) grade = "C";
+    else grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+        "Total: " + total + "<br>" +
+        "Percentage: " + percent.toFixed(2) + "%<br>" +
+        "Grade: " + grade;
+}
+</script>
+
+</body>
+</html>
